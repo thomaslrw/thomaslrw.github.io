@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thomas: things I've built</title>
-<meta name="description" content="Keeping up with AI and tech chaos, one video at a time. Free, open source tools I've built for fun.">
+<title>Thomas Whitehead: builder, AI and software</title>
+<meta name="description" content="Thomas Whitehead, a UK builder shipping software with AI: BreachFlag, UserClimb and CodeWidget. Open to roles at AI and tech startups in London.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thomaslrw.github.io/">
-<meta property="og:title" content="Thomas: things I've built">
-<meta property="og:description" content="Keeping up with AI and tech chaos, one video at a time. Free, open source tools I've built with AI.">
+<meta property="og:title" content="Thomas Whitehead: builder, AI and software">
+<meta property="og:description" content="Software I've designed, built and shipped with AI. Open to roles at AI and tech startups in London.">
 <meta property="og:image" content="https://thomaslrw.github.io/img/thomas.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/thomas.jpg">
@@ -16,16 +16,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-  /* One screen, no scrolling, on phone and desktop. Black, white and grey with a little terminal flavour.
-     To change projects or links, edit BUILT, LINKS and SOCIALS at the bottom. */
+  /* The first screen is the whole intro and always fits one screen; the portfolio scrolls below it.
+     Black, white and grey with a little terminal flavour. Edit BUILT, PROJECTS, LINKS and SOCIALS at the bottom. */
   :root {
     --bg: #000; --text: #f2f2f2; --sub: #8a8a8a; --dim: #4d4d4d; --line: #1a1a1a; --panel: #070707;
     --green: #7ee08a; --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; }
-  html, body { height: 100%; }
+  html { scroll-behavior: smooth; }
   body {
-    background: var(--bg); color: var(--text); overflow: hidden;
+    background: var(--bg); color: var(--text); overflow-x: hidden;
     font: 15px/1.45 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
   }
@@ -38,7 +38,59 @@
     -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
   }
   a { color: inherit; text-decoration: none; }
-  .stage { position: relative; height: 100%; padding: 0 16px; }
+  .stage { position: relative; height: 100vh; height: 100svh; padding: 0 16px; overflow: hidden; }
+  .more { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 12px var(--mono); color: var(--sub); display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #222; border-radius: 999px; background: #000c; }
+  .more:hover { color: #fff; border-color: #444; }
+  .more i { font-style: normal; animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateY(3px); } }
+
+  /* Portfolio, below the first screen */
+  .page { position: relative; max-width: 980px; margin: 0 auto; padding: 40px 16px 80px; }
+  .sec { margin-top: 72px; }
+  .sec:first-child { margin-top: 24px; }
+  .sec-h { font: 13px var(--mono); color: var(--dim); margin-bottom: 8px; }
+  .sec-h b { color: var(--green); font-weight: 500; }
+  h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  .lead { color: var(--sub); font-size: 16px; margin-top: 8px; max-width: 620px; }
+  .proj { margin-top: 28px; display: grid; grid-template-columns: 1.05fr 1fr; border: 1px solid #1e1e1e; border-radius: 16px; overflow: hidden; background: #050505; }
+  .proj + .proj { margin-top: 20px; }
+  .shot { display: block; border-right: 1px solid var(--line); background: #0a0a0a; }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; aspect-ratio: 1200 / 630; }
+  .pbody { padding: 22px 24px; display: flex; flex-direction: column; }
+  .ptop { display: flex; align-items: center; gap: 10px; }
+  .ptop img { width: 34px; height: 34px; border-radius: 9px; }
+  .ptop h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+  .chip { font: 11px var(--mono); color: #bdbdbd; border: 1px solid #2a2a2a; border-radius: 6px; padding: 2px 7px; margin-left: auto; white-space: nowrap; }
+  .chip.on { color: var(--green); border-color: #7ee08a44; }
+  .pline { color: #d9d9d9; margin-top: 10px; font-size: 15px; }
+  .pts { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 7px; }
+  .pts li { position: relative; padding-left: 18px; color: #a8a8a8; font-size: 14px; line-height: 1.45; }
+  .pts li::before { content: ">"; position: absolute; left: 0; color: var(--green); font: 13px var(--mono); }
+  .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+  .stack span { font: 11.5px var(--mono); color: #9a9a9a; background: #0e0e0e; border: 1px solid #1c1c1c; border-radius: 6px; padding: 3px 8px; }
+  .plinks { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 18px; font: 13px var(--mono); }
+  .plinks a { color: #e6e6e6; border-bottom: 1px solid #333; }
+  .plinks a:hover { border-color: var(--green); }
+  .plinks a::after { content: " ↗"; color: var(--dim); }
+  .tl { margin-top: 24px; border-left: 1px dashed #262626; margin-left: 6px; }
+  .tl li { list-style: none; position: relative; padding: 0 0 26px 26px; }
+  .tl li::before { content: ""; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #000; border: 1px solid #555; }
+  .tl li.now::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 8px var(--green); }
+  .tl .when { font: 12px var(--mono); color: var(--dim); }
+  .tl b { display: block; font-size: 16px; margin-top: 2px; }
+  .tl p { color: #a8a8a8; font-size: 14px; margin-top: 4px; max-width: 640px; }
+  .skills { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .skill { border: 1px solid #1e1e1e; border-radius: 14px; padding: 18px; background: #050505; }
+  .skill .sec-h { margin-bottom: 12px; }
+  .skill .stack { margin-top: 0; }
+  .cta { margin-top: 72px; border: 1px solid #222; border-radius: 16px; padding: 30px 28px; background: radial-gradient(ellipse at 0% 0%, #7ee08a12, transparent 60%), #050505; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cta div { flex: 1 1 320px; }
+  .cta p { color: var(--sub); margin-top: 6px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: #f2f2f2; color: #000; font-weight: 600; border-radius: 10px; padding: 11px 16px; font-size: 14px; }
+  .btn:hover { background: #fff; }
+  .btn.ghost { background: none; color: #e6e6e6; border: 1px solid #333; }
+  .btn.ghost:hover { border-color: #666; }
+  .pagefoot { margin-top: 40px; font: 12px var(--mono); color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
   .fit { width: 100%; max-width: 980px; margin: 0 auto; transform-origin: top center; }
 
   /* The window */
@@ -133,8 +185,15 @@
     .build img { width: 36px; height: 36px; }
     .link { padding: 9px 11px; }
     .bar { padding: 9px 12px; }
+    .proj { grid-template-columns: 1fr; }
+    .shot { border-right: 0; border-bottom: 1px solid var(--line); }
+    .pbody { padding: 18px; }
+    .skills { grid-template-columns: 1fr; }
+    h2 { font-size: 25px; }
+    .sec { margin-top: 56px; }
+    .more { bottom: 10px; }
   }
-  @media (prefers-reduced-motion: reduce) { .cursor, .bar .live::before { animation: none; } * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cursor, .bar .live::before, .more i { animation: none; } * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -147,22 +206,22 @@
           <div class="me">
             <img src="img/thomas.jpg" alt="Thomas" width="76" height="76">
             <div>
-              <h1>Thomas</h1>
+              <h1>Thomas Whitehead</h1>
               <div class="handle">@toms.gpt</div>
               <nav class="socials" id="socials" aria-label="Socials"></nav>
             </div>
           </div>
           <div class="term">
             <div class="p"><b>$</b> whoami</div>
-            <p class="out">Thomas, a builder from the UK. I'm keeping up with <em>AI &amp; tech chaos</em>, one video at a time, so you don't have to.</p>
+            <p class="out">A builder from the UK. I design, build and market software with <em>AI</em>, from the first idea to a live product people can pay for.</p>
             <div class="p now"><b>$</b> cat now.txt</div>
-            <p class="out now">Building tools with AI, mostly for fun, and giving them away free and open source. I share what I learn along the way in my videos.</p>
+            <p class="out now">Shipping BreachFlag, a compliance and security scanner for AI-built apps. Looking to join a fast-moving <em>AI or tech startup in London</em>.</p>
             <div class="p"><b>$</b> cat contact.ts</div>
           </div>
           <div class="obj" id="contact"></div>
         </section>
         <section class="pane">
-          <div class="code"><span class="k">const</span> <span class="v">built</span> = [ <span class="c">// made for fun, open source + free</span></div>
+          <div class="code"><span class="k">const</span> <span class="v">shipped</span> = [ <span class="c">// built end to end with AI</span></div>
           <div class="indent" id="built"></div>
           <div class="code">];</div>
           <div class="code next-block"><span class="k">export const</span> <span class="v">links</span> = [</div>
@@ -171,16 +230,96 @@
         </section>
       </div>
       <div class="brace l" aria-hidden="true">{</div><div class="brace r" aria-hidden="true">}</div>
-      <div class="foot"><span>thomaslrw.github.io</span><span>MIT · free forever</span></div>
+      <div class="foot"><span>thomaslrw.github.io</span><span>UK · open to London</span></div>
     </div>
   </div>
+  <a class="more" href="#work">scroll for projects <i>↓</i></a>
 </div>
+
+<main class="page" id="work">
+  <section class="sec">
+    <div class="sec-h"><b>//</b> projects</div>
+    <h2>Things I've shipped</h2>
+    <p class="lead">Each one designed, built, deployed and marketed by me, using AI to move fast.</p>
+    <div id="projects"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><b>//</b> experience</div>
+    <h2>Where I've been</h2>
+    <ol class="tl" id="timeline"></ol>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><b>//</b> toolkit</div>
+    <h2>What I work with</h2>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="cta">
+    <div>
+      <h2>Building something with AI?</h2>
+      <p>I'm looking for a role at a fast-paced AI or tech startup in London. I'd love to hear what you're working on.</p>
+    </div>
+    <a class="btn" id="ctaEmail" href="#">Email me</a>
+    <a class="btn ghost" href="https://github.com/thomaslrw" target="_blank" rel="noopener">GitHub</a>
+  </section>
+
+  <div class="pagefoot"><span>Thomas Whitehead</span><span>thomaslrw.github.io</span></div>
+</main>
 
 <script>
   // Edit these lists to change the page.
   const BUILT = [
+    { name: "BreachFlag", line: "Compliance and security scans for AI-built apps", url: "https://breachflag.com", icon: "img/breachflag.png", tag: "beta" },
+    { name: "UserClimb", line: "An open source marketing brain for your AI", url: "https://userclimb.com", icon: "img/userclimb.png", tag: "mcp" },
     { name: "CodeWidget", line: "Paste code from any AI, pin it to your desktop", url: "https://thomaslrw.github.io/CodeWidget/", icon: "img/codewidget.png", tag: "app" },
-    { name: "UserClimb", line: "Makes your AI write like a human marketer", url: "https://userclimb.com", icon: "img/userclimb.png", tag: "claude" },
+  ];
+  const PROJECTS = [
+    {
+      name: "BreachFlag", icon: "img/breachflag.png", shot: "img/breachflag-preview.jpg", status: "beta", live: true,
+      line: "Scans apps built with Lovable, Base44, Bolt and Cursor for what could get them fined, hacked or hit with a surprise bill.",
+      points: [
+        "Connect GitHub (read-only) and every scan runs 292 compliance rules and 150 security checks",
+        "Reads the code and its Git history, visits the live site like a normal visitor and checks public records",
+        "Live scan progress, plain-English issues, and one prompt that gets your own AI to fix them",
+        "MCP server so coding agents like Claude and Cursor can read the results, plus push, Slack and Discord alerts",
+      ],
+      stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Playwright", "OpenAI", "MCP", "Vercel"],
+      links: [["breachflag.com", "https://breachflag.com"]],
+    },
+    {
+      name: "UserClimb", icon: "img/userclimb.png", shot: "img/userclimb-preview.jpg", status: "open source", live: true,
+      line: "A free MCP connector and Claude Skill that gives AI a marketing brain, so its hooks, scripts and captions sound human.",
+      points: [
+        "Playbooks for 12 kinds of app, hook patterns, 12 video structures and 53 growth moves",
+        "A draft checker that scores how human a post reads and says what to fix",
+        "Started life as a full SaaS: motion graphic videos rendered on a worker, Stripe billing and automated posting to TikTok and Instagram",
+      ],
+      stack: ["TypeScript", "MCP", "Claude Skills", "TanStack Start", "Supabase", "FFmpeg", "Railway"],
+      links: [["userclimb.com", "https://userclimb.com"], ["GitHub", "https://github.com/thomaslrw/userclimb"]],
+    },
+    {
+      name: "CodeWidget", icon: "img/codewidget.png", shot: "img/codewidget-preview.jpg", status: "free app", live: false,
+      line: "Paste code from any AI and pin it to your desktop as a live widget.",
+      points: [
+        "Turns code from Claude, ChatGPT or any AI into widgets that sit on your desktop",
+        "Free and open source",
+      ],
+      stack: [],
+      links: [["Try it", "https://thomaslrw.github.io/CodeWidget/"], ["GitHub", "https://github.com/thomaslrw/CodeWidget"]],
+    },
+  ];
+  const TIMELINE = [
+    { when: "2025 to now", title: "Founder, self-employed", now: true, text: "Building and launching my own software: BreachFlag, UserClimb, CodeWidget and ARLO, a morning coaching app. Product, code, design, copy and short-form video marketing, all with AI." },
+    { when: "2025 to now", title: "Contractor, marine engineering", text: "Hands-on work on naval ship projects for a UK marine engineering firm, in a small team." },
+    { when: "Late 2024", title: "Freelance web designer", text: "Designed and built websites for clients." },
+    { when: "Before", title: "Ocado", text: "Worked at Ocado before going freelance." },
+  ];
+  const SKILLS = [
+    { h: "build", items: ["TypeScript", "React", "Next.js", "TanStack Start", "Node", "Supabase", "Postgres", "Stripe", "Vercel", "Railway", "Playwright", "FFmpeg"] },
+    { h: "ai", items: ["Claude Code", "MCP servers", "Claude Skills", "OpenAI API", "Gemini API", "fal.ai", "Lovable", "Base44", "Prompting"] },
+    { h: "grow", items: ["Landing pages", "Copywriting", "Short-form video", "Content strategy", "Positioning", "Pricing"] },
   ];
   const LINKS = [
     { label: "email me: thomaslrw2004@gmail.com", url: "mailto:thomaslrw2004@gmail.com" },
@@ -202,24 +341,38 @@
     <div class="indent">
       <div class="row">email: <a class="s" href="mailto:${EMAIL}">"${EMAIL}"</a>,<button class="copy" id="copyEmail" type="button">copy</button></div>
       <div class="row dm">dm: <a class="s" href="https://www.instagram.com/toms.gpt/" target="_blank" rel="noopener">"@toms.gpt"</a>,</div>
-      <div class="row">open_to: [<span class="s">"collabs"</span>, <span class="s">"questions"</span>, <span class="s">"feedback"</span>],</div>
+      <div class="row">open_to: [<span class="s">"roles"</span>, <span class="s">"collabs"</span>, <span class="s">"feedback"</span>],</div>
     </div>
     <div class="row">};</div>`;
   document.getElementById("copyEmail").onclick = async (e) => {
     try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "copied"; setTimeout(() => (e.target.textContent = "copy"), 1500); }
     catch { location.href = `mailto:${EMAIL}`; }
   };
+  for (const p of PROJECTS) document.getElementById("projects").append(el(`
+    <article class="proj">
+      <a class="shot" href="${p.links[0][1]}" target="_blank" rel="noopener"><img src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy"></a>
+      <div class="pbody">
+        <div class="ptop"><img src="${p.icon}" alt=""><h3>${esc(p.name)}</h3><span class="chip${p.live ? " on" : ""}">${esc(p.status)}</span></div>
+        <p class="pline">${esc(p.line)}</p>
+        <ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${p.stack.length ? `<div class="stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+        <div class="plinks">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
+      </div>
+    </article>`));
+  for (const t of TIMELINE) document.getElementById("timeline").append(el(`<li${t.now ? ' class="now"' : ""}><span class="when">${esc(t.when)}</span><b>${esc(t.title)}</b><p>${esc(t.text)}</p></li>`));
+  for (const k of SKILLS) document.getElementById("skills").append(el(`<div class="skill"><div class="sec-h"><b>//</b> ${esc(k.h)}</div><div class="stack">${k.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>`));
+  document.getElementById("ctaEmail").href = `mailto:${EMAIL}`;
   for (const l of LINKS) document.getElementById("links").append(el(`<a class="link" href="${l.url}"${l.url.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(l.label)}</a>`));
 
-  // Never scroll: if the window is taller or wider than the screen (small phones, in-app browsers), shrink it to fit.
+  // The first screen never needs scrolling: if the window is taller than the screen (small phones, in-app browsers), shrink it to fit.
   const fit = document.getElementById("fit");
   function size() {
     fit.style.transform = "none";
-    const pad = 20;
+    const pad = 64; // room for the scroll hint
     const h = fit.offsetHeight;
     const s = Math.min(1, (innerHeight - pad) / h);
     fit.style.transform = s < 1 ? `scale(${s})` : "none";
-    fit.style.marginTop = `${Math.max(pad / 2, (innerHeight - h * s) / 2)}px`;
+    fit.style.marginTop = `${Math.max(12, (innerHeight - h * s - 44) / 2)}px`;
   }
   addEventListener("resize", size);
   document.fonts?.ready.then(size);
