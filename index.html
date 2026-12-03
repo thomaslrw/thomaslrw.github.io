@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thomas Whitehead: builder, AI and software</title>
-<meta name="description" content="Thomas Whitehead, a UK builder shipping software with AI: BreachFlag, UserClimb and CodeWidget. Looking for an operations, growth or customer role at a startup.">
+<title>Thomas Whitehead: building software with AI, looking for my first startup role</title>
+<meta name="description" content="I'm Thomas, a 22-year-old from Newbury who fits equipment to ships by day and builds software with AI in his own time. Looking for an operations, growth or customer role at a startup.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thomaslrw.github.io/">
-<meta property="og:title" content="Thomas Whitehead: builder, AI and software">
-<meta property="og:description" content="Software I've designed, built and shipped with AI. Looking for an operations, growth or customer role at a startup.">
+<meta property="og:title" content="Thomas Whitehead: building software with AI">
+<meta property="og:description" content="Why I build, what I've shipped, and the startup role I'm looking for.">
 <meta property="og:image" content="https://thomaslrw.github.io/img/thomas.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/thomas.jpg">
@@ -16,43 +16,95 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-  /* The first screen is the whole intro and always fits one screen; the portfolio scrolls below it.
-     Black, white and grey with a little terminal flavour. Edit BUILT, PROJECTS, LINKS and SOCIALS at the bottom. */
+  /* One flowing page: a sticky bar, a personal intro, then the story, the work and the details.
+     Black, white and grey with a little terminal flavour. Edit the lists at the bottom to change content. */
   :root {
-    --bg: #000; --text: #f2f2f2; --sub: #8a8a8a; --dim: #4d4d4d; --line: #1a1a1a; --panel: #070707;
+    --bg: #000; --text: #f2f2f2; --sub: #8a8a8a; --dim: #4d4d4d; --line: #1a1a1a; --panel: #050505;
     --green: #7ee08a; --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body {
     background: var(--bg); color: var(--text); overflow-x: hidden;
-    font: 15px/1.45 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font: 15px/1.5 Geist, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
   }
-  /* Faint grid, fading out towards the edges. */
   body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
     background-image: linear-gradient(#ffffff09 1px, transparent 1px), linear-gradient(90deg, #ffffff09 1px, transparent 1px);
     background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
   }
   a { color: inherit; text-decoration: none; }
-  .stage { position: relative; height: 100vh; height: 100svh; padding: 0 16px; overflow: hidden; }
-  .more { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font: 12px var(--mono); color: var(--sub); display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #222; border-radius: 999px; background: #000c; }
-  .more:hover { color: #fff; border-color: #444; }
-  .more i { font-style: normal; animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateY(3px); } }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-  /* Portfolio, below the first screen */
-  .page { position: relative; max-width: 980px; margin: 0 auto; padding: 40px 16px 80px; }
-  .sec { margin-top: 72px; }
-  .sec:first-child { margin-top: 24px; }
+  /* Sticky bar */
+  .nav { position: sticky; top: 0; z-index: 10; background: #000c; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 22px; height: 58px; }
+  .nav .me { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .nav .me img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+  .nav .links { display: flex; gap: 18px; margin-left: auto; font: 13px var(--mono); color: var(--sub); }
+  .nav .links a:hover { color: #fff; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; background: #f2f2f2; color: #000; font-weight: 600; border-radius: 10px; padding: 11px 16px; font-size: 14px; white-space: nowrap; }
+  .btn:hover { background: #fff; }
+  .btn.ghost { background: none; color: #e6e6e6; border: 1px solid #333; }
+  .btn.ghost:hover { border-color: #666; }
+  .btn.sm { padding: 7px 12px; font-size: 13px; }
+
+  /* Intro */
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; padding: 72px 0 40px; }
+  .hello { display: flex; align-items: center; gap: 14px; font: 13px var(--mono); color: var(--sub); }
+  .hello img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 1px solid #2a2a2a; }
+  .hello b { color: var(--green); font-weight: 500; }
+  h1 { font-size: 44px; line-height: 1.08; letter-spacing: -0.035em; font-weight: 700; margin-top: 22px; }
+  h1 em { font-style: normal; color: var(--sub); }
+  .intro { color: #bdbdbd; font-size: 17px; line-height: 1.6; margin-top: 18px; max-width: 560px; }
+  .intro b { color: #fff; font-weight: 500; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chips span { font: 12px var(--mono); color: #cfcfcf; border: 1px solid #262626; border-radius: 999px; padding: 5px 11px; background: #070707; }
+  .chips span.on { color: var(--green); border-color: #7ee08a55; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+  /* Terminal card */
+  .win { border: 1px solid #222; border-radius: 16px; background: #030303ee; overflow: hidden; box-shadow: 0 30px 80px -30px #000; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--sub); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2a; }
+  .bar span { margin-left: 8px; }
+  .bar .live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+  .bar .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; } }
+  .term { padding: 20px 20px 22px; font: 13px/1.65 var(--mono); }
+  .p { color: var(--dim); } .p b { color: var(--green); font-weight: 500; }
+  .out { color: #d9d9d9; margin: 2px 0 14px; font-family: Geist, sans-serif; font-size: 14px; line-height: 1.5; }
+  .build { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #070707; font-family: Geist, sans-serif; transition: border-color .15s; }
+  .build + .build { margin-top: 8px; }
+  .build:hover { border-color: #333; }
+  .build img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
+  .build b { display: block; font-size: 14.5px; font-weight: 600; }
+  .build span { display: block; color: var(--sub); font-size: 12.5px; line-height: 1.35; }
+  .build code { margin-left: auto; flex: none; font: 11px var(--mono); color: #bdbdbd; border: 1px solid #262626; border-radius: 6px; padding: 3px 7px; }
+  .cursor { display: inline-block; width: 8px; height: 15px; background: #d9d9d9; vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Sections */
+  .sec { padding-top: 88px; }
   .sec-h { font: 13px var(--mono); color: var(--dim); margin-bottom: 8px; }
   .sec-h b { color: var(--green); font-weight: 500; }
-  h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
-  .lead { color: var(--sub); font-size: 16px; margin-top: 8px; max-width: 620px; }
-  .proj { margin-top: 28px; display: grid; grid-template-columns: 1.05fr 1fr; border: 1px solid #1e1e1e; border-radius: 16px; overflow: hidden; background: #050505; }
+  h2 { font-size: 32px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  .lead { color: var(--sub); font-size: 16px; margin-top: 10px; max-width: 640px; }
+
+  /* Story: short chapters with a heading column */
+  .chapters { margin-top: 28px; border-top: 1px solid var(--line); }
+  .chapter { display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .chapter h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .chapter h3 span { display: block; font: 12px var(--mono); color: var(--dim); font-weight: 400; margin-bottom: 4px; }
+  .chapter p { color: #bdbdbd; font-size: 16px; line-height: 1.65; max-width: 640px; }
+  .chapter p + p { margin-top: 12px; }
+  .chapter em { font-style: normal; color: #fff; }
+
+  /* Projects */
+  .proj { margin-top: 28px; display: grid; grid-template-columns: 1.05fr 1fr; border: 1px solid #1e1e1e; border-radius: 16px; overflow: hidden; background: var(--panel); }
   .proj + .proj { margin-top: 20px; }
   .shot { display: block; border-right: 1px solid var(--line); background: #0a0a0a; }
   .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; aspect-ratio: 1200 / 630; }
@@ -62,263 +114,200 @@
   .ptop h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
   .chip { font: 11px var(--mono); color: #bdbdbd; border: 1px solid #2a2a2a; border-radius: 6px; padding: 2px 7px; margin-left: auto; white-space: nowrap; }
   .chip.on { color: var(--green); border-color: #7ee08a44; }
-  .pline { color: #d9d9d9; margin-top: 10px; font-size: 15px; }
-  .pts { list-style: none; padding: 0; margin-top: 14px; display: grid; gap: 7px; }
+  .why { margin-top: 12px; color: #e6e6e6; font-size: 15px; }
+  .why span, .learned span, .pts-h { display: block; font: 11.5px var(--mono); color: var(--dim); margin-bottom: 3px; }
+  .pline { color: #a8a8a8; margin-top: 10px; font-size: 14px; }
+  .pts-h { margin-top: 14px; }
+  .pts { list-style: none; padding: 0; display: grid; gap: 7px; }
   .pts li { position: relative; padding-left: 18px; color: #a8a8a8; font-size: 14px; line-height: 1.45; }
   .pts li::before { content: ">"; position: absolute; left: 0; color: var(--green); font: 13px var(--mono); }
+  .learned { margin-top: 14px; border-left: 2px solid var(--green); padding: 2px 0 2px 12px; color: #d9d9d9; font-size: 14px; }
   .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
   .stack span { font: 11.5px var(--mono); color: #9a9a9a; background: #0e0e0e; border: 1px solid #1c1c1c; border-radius: 6px; padding: 3px 8px; }
   .plinks { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 18px; font: 13px var(--mono); }
   .plinks a { color: #e6e6e6; border-bottom: 1px solid #333; }
   .plinks a:hover { border-color: var(--green); }
   .plinks a::after { content: " ↗"; color: var(--dim); }
-  .tl { margin-top: 24px; border-left: 1px dashed #262626; margin-left: 6px; }
+
+  /* Cards */
+  .cards { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .cards.three { grid-template-columns: repeat(3, 1fr); }
+  .card { border: 1px solid #1e1e1e; border-radius: 14px; padding: 18px; background: var(--panel); }
+  .card b { display: block; font-size: 16px; }
+  .card p { color: #a8a8a8; font-size: 14px; margin-top: 6px; }
+  .card .sec-h { margin-bottom: 12px; }
+  .card .stack { margin-top: 0; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .list { margin-top: 20px; list-style: none; padding: 0; display: grid; gap: 9px; }
+  .list li { position: relative; padding-left: 18px; color: #bdbdbd; }
+  .list li::before { content: ">"; position: absolute; left: 0; color: var(--green); font: 13px var(--mono); top: 2px; }
+
+  .tl { margin-top: 24px; border-left: 1px dashed #262626; margin-left: 6px; padding: 0; }
   .tl li { list-style: none; position: relative; padding: 0 0 26px 26px; }
   .tl li::before { content: ""; position: absolute; left: -5px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #000; border: 1px solid #555; }
   .tl li.now::before { background: var(--green); border-color: var(--green); box-shadow: 0 0 8px var(--green); }
   .tl .when { font: 12px var(--mono); color: var(--dim); }
   .tl b { display: block; font-size: 16px; margin-top: 2px; }
   .tl p { color: #a8a8a8; font-size: 14px; margin-top: 4px; max-width: 640px; }
-  .skills { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .skill { border: 1px solid #1e1e1e; border-radius: 14px; padding: 18px; background: #050505; }
-  .skill .sec-h { margin-bottom: 12px; }
-  .skill .stack { margin-top: 0; }
-  .cta { margin-top: 72px; border: 1px solid #222; border-radius: 16px; padding: 30px 28px; background: radial-gradient(ellipse at 0% 0%, #7ee08a12, transparent 60%), #050505; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-  .cta div { flex: 1 1 320px; }
-  .cta p { color: var(--sub); margin-top: 6px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; background: #f2f2f2; color: #000; font-weight: 600; border-radius: 10px; padding: 11px 16px; font-size: 14px; }
-  .btn:hover { background: #fff; }
-  .btn.ghost { background: none; color: #e6e6e6; border: 1px solid #333; }
-  .btn.ghost:hover { border-color: #666; }
-  .pagefoot { margin-top: 40px; font: 12px var(--mono); color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .story { margin-top: 18px; max-width: 680px; display: grid; gap: 12px; }
-  .story p { color: #bdbdbd; font-size: 16px; line-height: 1.6; }
-  .story em { font-style: normal; color: #fff; }
-  .pq { font: 12px var(--mono); color: var(--dim); margin-top: 16px; }
-  .learned { margin-top: 14px; border-left: 2px solid var(--green); padding: 2px 0 2px 12px; color: #d9d9d9; font-size: 14px; }
-  .learned span { display: block; font: 11.5px var(--mono); color: var(--dim); margin-bottom: 2px; }
-  .plate { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .plate .skill b { display: block; font-size: 16px; }
-  .plate .skill p { color: #a8a8a8; font-size: 14px; margin-top: 6px; }
-  .learn { margin-top: 20px; list-style: none; padding: 0; display: grid; gap: 8px; max-width: 680px; }
-  .learn li { position: relative; padding-left: 18px; color: #bdbdbd; }
-  .learn li::before { content: ">"; position: absolute; left: 0; color: var(--green); font: 13px var(--mono); top: 2px; }
-  .cta .btns { display: flex; gap: 10px; flex-wrap: wrap; flex: 0 1 auto; }
-  .fit { width: 100%; max-width: 980px; margin: 0 auto; transform-origin: top center; }
 
-  /* The window */
-  .win { border: 1px solid #222; border-radius: 16px; background: #030303ee; overflow: hidden; box-shadow: 0 30px 80px -30px #000; }
-  .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--sub); }
-  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a2a2a; }
-  .bar span { margin-left: 8px; }
-  .bar .live { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
-  .bar .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulse 2s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .35; } }
-
-  .grid { display: grid; grid-template-columns: 1fr 1.15fr; }
-  .pane { padding: 24px 26px; }
-  .pane + .pane { border-left: 1px solid var(--line); }
-
-  /* Me */
-  .me { display: flex; align-items: center; gap: 16px; }
-  .me img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; border: 1px solid #2a2a2a; flex: none; }
-  h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-  .handle { font: 13px var(--mono); color: var(--sub); margin-top: 3px; }
-  .socials { display: flex; gap: 8px; margin-top: 10px; }
-  .socials a { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; border: 1px solid #262626; color: #cfcfcf; transition: border-color .15s, color .15s; }
-  .socials a:hover { border-color: #555; color: #fff; }
-  .socials svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-  .term { margin-top: 22px; font: 13px/1.65 var(--mono); }
-  .term + .obj { margin-top: -6px; }
-  .p { color: var(--dim); }
-  .p b { color: var(--green); font-weight: 500; }
-  .out { color: #d9d9d9; margin: 2px 0 12px; font-family: Geist, sans-serif; font-size: 14.5px; line-height: 1.5; }
-  .out em { font-style: normal; color: #fff; }
-  .out.mono { font-family: var(--mono); font-size: 13px; color: #bdbdbd; }
-  .cursor { display: inline-block; width: 8px; height: 15px; background: #d9d9d9; vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  /* Built */
-  .label { font: 12px var(--mono); color: var(--sub); margin-bottom: 10px; }
-  .label b { color: var(--green); font-weight: 500; }
-  .label.next { margin-top: 22px; }
-  .build { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); transition: border-color .15s, background .15s; }
-  .build + .build { margin-top: 8px; }
-  .build:hover { border-color: #333; background: #0c0c0c; }
-  .build img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
-  .build b { display: block; font-size: 15px; font-weight: 600; }
-  .build span { display: block; color: var(--sub); font-size: 13px; line-height: 1.35; }
-  .build code { margin-left: auto; flex: none; font: 11px var(--mono); color: #bdbdbd; border: 1px solid #262626; border-radius: 6px; padding: 3px 7px; }
-
-  .links { display: grid; gap: 8px; }
-  .link { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: 13px var(--mono); color: #d9d9d9; transition: border-color .15s, color .15s; }
-  .link:hover { border-color: #333; color: #fff; }
-  .link::before { content: ">"; color: var(--green); }
-  .link::after { content: "↗"; margin-left: auto; color: var(--dim); font-family: Geist, sans-serif; }
-
-  /* Code dressing: syntax colours and brackets around the lists. */
-  .code { font: 13px/1.7 var(--mono); color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .k { color: #7aa2f7; } .v { color: #e6e6e6; } .s { color: #e8cf9f; } .c { color: #4d4d4d; } .n { color: #c792ea; }
-  .indent { padding-left: 14px; border-left: 1px dashed #1f1f1f; margin: 6px 0 6px 4px; }
-  .next-block { margin-top: 18px; }
-  .obj { font: 13px/1.75 var(--mono); }
-  .obj .row { white-space: nowrap; }
-  .pane { min-width: 0; }
-  .obj a.s:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .copy { margin-left: 6px; font: 11px var(--mono); color: var(--sub); background: none; border: 1px solid #262626; border-radius: 6px; padding: 1px 7px; cursor: pointer; }
+  .cta { margin-top: 96px; border: 1px solid #222; border-radius: 16px; padding: 32px 28px; background: radial-gradient(ellipse at 0% 0%, #7ee08a12, transparent 60%), #050505; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .cta div { flex: 1 1 340px; }
+  .cta p { color: var(--sub); margin-top: 8px; }
+  .cta .actions { margin-top: 0; flex: 0 1 auto; }
+  .pagefoot { margin: 40px 0 60px; font: 12px var(--mono); color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .copy { margin-left: 4px; font: 11px var(--mono); color: var(--sub); background: none; border: 1px solid #262626; border-radius: 6px; padding: 1px 7px; cursor: pointer; }
   .copy:hover { color: #fff; border-color: #444; }
-  .win { position: relative; }
-  .brace { position: absolute; font: 600 160px/1 var(--mono); color: #ffffff06; pointer-events: none; user-select: none; }
-  .brace.l { left: -8px; bottom: 30px; } .brace.r { right: -6px; top: 40px; }
-  .foot { padding: 9px 14px; border-top: 1px solid var(--line); font: 11.5px var(--mono); color: var(--dim); display: flex; justify-content: space-between; }
 
-  /* Phone: one column, tighter. */
-  @media (max-width: 760px) {
-    .stage { padding: 0 10px; }
-    .grid { grid-template-columns: 1fr; }
-    .pane { padding: 16px 16px; }
-    .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
-    .me img { width: 62px; height: 62px; }
-    h1 { font-size: 20px; }
-    .socials { margin-top: 7px; }
-    .term { margin-top: 14px; font-size: 12px; }
-    .out { font-size: 14px; margin-bottom: 8px; }
-    .out:last-of-type { margin-bottom: 0; }
-    .obj, .code { font-size: 12px; }
-    .now, .obj .dm { display: none; }
-    .indent { margin: 4px 0 4px 4px; }
-    .next-block { margin-top: 10px; }
-    .build + .build { margin-top: 6px; }
-    .links { gap: 6px; }
-    .obj .row { white-space: normal; }
-    .brace { display: none; }
-    .foot span:first-child { display: none; }
-    .label.next { margin-top: 16px; }
-    .build { padding: 9px 10px; }
-    .build img { width: 36px; height: 36px; }
-    .link { padding: 9px 11px; }
-    .bar { padding: 9px 12px; }
+  @media (max-width: 860px) {
+    .nav .links { display: none; }
+    .nav .btn { margin-left: auto; }
+    .hero { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 8px; }
+    h1 { font-size: 34px; }
+    .intro { font-size: 16px; }
+    .chapter { grid-template-columns: 1fr; gap: 8px; }
     .proj { grid-template-columns: 1fr; }
     .shot { border-right: 0; border-bottom: 1px solid var(--line); }
     .pbody { padding: 18px; }
-    .skills, .plate { grid-template-columns: 1fr; }
-    h2 { font-size: 25px; }
-    .sec { margin-top: 56px; }
-    .more { bottom: 10px; }
+    .cards, .cards.three, .two { grid-template-columns: 1fr; }
+    .two { gap: 56px; }
+    h2 { font-size: 26px; }
+    .sec { padding-top: 64px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cursor, .bar .live::before, .more i { animation: none; } * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cursor, .bar .live::before { animation: none; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="stage">
-  <div class="fit" id="fit">
-    <div class="win">
-      <div class="bar"><i></i><i></i><i></i><span>~/thomas/portfolio.ts</span><span class="live">building</span></div>
-      <div class="grid">
-        <section class="pane">
-          <div class="me">
-            <img src="img/thomas.jpg" alt="Thomas" width="76" height="76">
-            <div>
-              <h1>Thomas Whitehead</h1>
-              <div class="handle">Newbury, UK · can start now</div>
-              <nav class="socials" id="socials" aria-label="Socials"></nav>
-            </div>
-          </div>
-          <div class="term">
-            <div class="p"><b>$</b> whoami</div>
-            <p class="out">A marine engineer by day who designs, builds and markets software with <em>AI</em> in his own time, from the first idea to a live product people can pay for.</p>
-            <div class="p now"><b>$</b> cat now.txt</div>
-            <p class="out now">Shipping BreachFlag. Looking for an <em>operations, growth or customer role at a startup</em>, in London, Reading or anywhere I can reach from Newbury.</p>
-            <div class="p"><b>$</b> cat contact.ts</div>
-          </div>
-          <div class="obj" id="contact"></div>
-        </section>
-        <section class="pane">
-          <div class="code"><span class="k">const</span> <span class="v">shipped</span> = [ <span class="c">// built end to end with AI</span></div>
-          <div class="indent" id="built"></div>
-          <div class="code">];</div>
-          <div class="code next-block"><span class="k">export const</span> <span class="v">links</span> = [</div>
-          <div class="indent links" id="links"></div>
-          <div class="code">];</div>
-        </section>
-      </div>
-      <div class="brace l" aria-hidden="true">{</div><div class="brace r" aria-hidden="true">}</div>
-      <div class="foot"><span>thomaslrw.github.io</span><span>UK · London, Reading or nearby</span></div>
-    </div>
+<header class="nav">
+  <div class="wrap">
+    <a class="me" href="#top"><img src="img/thomas.jpg" alt="">Thomas Whitehead</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#story">story</a><a href="#work">built</a><a href="#plate">for founders</a><a href="#experience">experience</a><a href="#contact">contact</a>
+    </nav>
+    <a class="btn sm" href="cv/Thomas_Whitehead_CV.pdf" target="_blank" rel="noopener">Download CV</a>
   </div>
-  <a class="more" href="#work">scroll for more <i>↓</i></a>
-</div>
+</header>
 
-<main class="page" id="work">
-  <section class="sec">
-    <div class="sec-h"><b>//</b> story</div>
-    <h2>From shipyards to shipping software</h2>
-    <div class="story">
-      <p>I've spent my working life in hands-on, customer-facing jobs: detailing supercars, delivering for Ocado and now fitting equipment to ships in the UK and overseas. About a year ago I started building software with AI in the evenings, and I haven't been able to stop.</p>
-      <p>I don't have a computer science degree. What I do have is <em>three products I designed, built, launched and marketed myself</em>, and a habit of learning whatever the next problem needs, whether that's Stripe billing, data protection law or how to make a short video people watch to the end.</p>
-      <p>Now I want to do it alongside people who know more than me. I'm looking for an <em>operations, growth or customer role at a startup</em>, where I can take work off the founders' plates and learn faster than I could on my own.</p>
+<main class="wrap" id="top">
+  <section class="hero">
+    <div>
+      <div class="hello"><img src="img/thomas.jpg" alt="Thomas" width="64" height="64"><span><b>$</b> whoami<br>Thomas Whitehead, 22, Newbury UK</span></div>
+      <h1>I fit equipment to ships by day. <em>The rest of the time, I build software with AI.</em></h1>
+      <p class="intro">I've designed, built, launched and marketed three products on my own. Now I want to do it properly, alongside people further ahead than me. I'm looking for my first role at a startup, in <b>operations, growth or customer success</b>, and I'm happy to start at the bottom and earn my way up.</p>
+      <div class="chips"><span class="on">● can start now</span><span>Newbury, UK</span><span>London, Reading or nearby</span><span>full UK driving licence</span></div>
+      <div class="actions">
+        <a class="btn" href="cv/Thomas_Whitehead_CV.pdf" target="_blank" rel="noopener">Download my CV</a>
+        <a class="btn ghost" id="heroEmail" href="#">Email me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/thomas-whitehead-79968a240/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>~/thomas/now.txt</span><span class="live">building</span></div>
+      <div class="term">
+        <div class="p"><b>$</b> cat now.txt</div>
+        <p class="out">Shipping BreachFlag. Learning about conversion and pricing. Looking for a startup to join.</p>
+        <div class="p"><b>$</b> ls ./shipped</div>
+        <div id="built" style="margin-top:8px"></div>
+        <div class="p" style="margin-top:14px"><b>$</b> <span class="cursor"></span></div>
+      </div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><b>//</b> projects</div>
-    <h2>Things I've shipped</h2>
-    <p class="lead">Each one designed, built, deployed and marketed by me in my own time. Here's what I decided along the way, and what it taught me.</p>
+  <section class="sec" id="story">
+    <div class="sec-h"><b>//</b> story</div>
+    <h2>Why I'm doing this</h2>
+    <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="sec-h"><b>//</b> built</div>
+    <h2>What I've built, and why</h2>
+    <p class="lead">Each one designed, built, launched and marketed by me in my own time: why I started it, what I decided along the way, and what it taught me.</p>
     <div id="projects"></div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="plate">
     <div class="sec-h"><b>//</b> for founders</div>
     <h2>What I can take off your plate</h2>
-    <div class="plate" id="plate"></div>
+    <div class="cards" id="plateCards"></div>
   </section>
 
   <section class="sec">
-    <div class="sec-h"><b>//</b> learning</div>
-    <h2>What I'm learning right now</h2>
-    <p class="lead" id="learnWhen"></p>
-    <ul class="learn" id="learn"></ul>
+    <div class="two">
+      <div>
+        <div class="sec-h"><b>//</b> learning</div>
+        <h2>What I'm learning right now</h2>
+        <p class="lead" id="learnWhen"></p>
+        <ul class="list" id="learn"></ul>
+      </div>
+      <div>
+        <div class="sec-h"><b>//</b> offline</div>
+        <h2>Away from the screen</h2>
+        <p class="lead">What keeps me going when I'm not building.</p>
+        <ul class="list" id="offline"></ul>
+      </div>
+    </div>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="experience">
     <div class="sec-h"><b>//</b> experience</div>
-    <h2>Where I've been</h2>
+    <h2>Where I've worked</h2>
+    <p class="lead">Mostly hands-on and customer-facing. Each one taught me something I use when I build.</p>
     <ol class="tl" id="timeline"></ol>
   </section>
 
   <section class="sec">
     <div class="sec-h"><b>//</b> toolkit</div>
     <h2>What I work with</h2>
-    <div class="skills" id="skills"></div>
+    <div class="cards three" id="skills"></div>
   </section>
 
-  <section class="cta">
+  <section class="cta" id="contact">
     <div>
       <h2>Hiring for ops, growth or customer success?</h2>
-      <p>I'm looking for a role at a fast-moving startup, in London, Reading or anywhere I can reach from Newbury. I can start now.</p>
+      <p>I'd love to hear what you're building. I'm in Newbury, can get to London or Reading, and can start now. <span id="emailLine"></span></p>
     </div>
-    <div class="btns">
+    <div class="actions">
       <a class="btn" id="ctaEmail" href="#">Email me</a>
       <a class="btn ghost" href="cv/Thomas_Whitehead_CV.pdf" target="_blank" rel="noopener">Download CV</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/thomas-whitehead-79968a240/" target="_blank" rel="noopener">LinkedIn</a>
     </div>
   </section>
 
-  <div class="pagefoot"><span>Thomas Whitehead</span><span>thomaslrw.github.io</span></div>
+  <div class="pagefoot"><span>Thomas Whitehead</span><a href="https://github.com/thomaslrw" target="_blank" rel="noopener">github.com/thomaslrw</a></div>
 </main>
 
 <script>
   // Edit these lists to change the page.
+  const EMAIL = "thomaslrw2004@gmail.com";
   const BUILT = [
     { name: "BreachFlag", line: "Compliance and security scans for AI-built apps", url: "https://breachflag.com", icon: "img/breachflag.png", tag: "beta" },
     { name: "UserClimb", line: "An open source marketing brain for your AI", url: "https://userclimb.com", icon: "img/userclimb.png", tag: "mcp" },
     { name: "CodeWidget", line: "Paste code from any AI, pin it to your desktop", url: "https://thomaslrw.github.io/CodeWidget/", icon: "img/codewidget.png", tag: "app" },
   ];
+  // Chapter text is written here by hand and may use <em> for emphasis.
+  const CHAPTERS = [
+    { k: "01", h: "How it started", p: [
+      "I've always wanted to know how things work. At school it was graphic design; after that it was cars. At 16 I joined Podium Place while it was still a start-up and helped wherever I was needed: the café, the showroom, the sim rigs, the merch. It was my first look at how a young business really runs, and I loved that everyone did a bit of everything.",
+      "In 2024 I taught myself to build websites, then started building real software with AI. It took over my evenings and weekends, and it still has.",
+    ] },
+    { k: "02", h: "Why I build", p: [
+      "I like taking a real problem all the way to something people can use, then fixing whatever breaks. Building on my own means I've done every part: the code, the payments, the legal pages, the landing page and the launch video.",
+      "Doing it all myself has taught me more than any course could. It's also shown me how much I don't know yet, and that's what I want to fix next.",
+    ] },
+    { k: "03", h: "Why a startup, why now", p: [
+      "I've hit the limit of what I can learn on my own. I want to be somewhere that moves fast, around people who've done it before, where I can <em>take real work off the founders</em> and learn how a company actually grows.",
+      "I'm 22 and I don't have a degree. I'm fine starting at the bottom. I'd rather earn my way up somewhere exciting than coast somewhere safe.",
+    ] },
+    { k: "04", h: "What I'm like to work with", p: [
+      "Years of shipyards, showrooms and doorstep deliveries mean I turn up, stay calm when things go sideways and get on with people. I'll pick up the jobs nobody else wants, and I'll usually build something to make them quicker next time.",
+    ] },
+  ];
   const PROJECTS = [
     {
       name: "BreachFlag", icon: "img/breachflag.png", shot: "img/breachflag-preview.jpg", status: "beta", live: true,
-      line: "People building apps with Lovable, Base44, Bolt and Cursor ship fast, but can't see what could get them fined, hacked or hit with a surprise bill. BreachFlag runs 292 compliance rules and 150 security checks to show them.",
+      why: "I kept seeing people build apps with AI in a weekend and ship them with no idea about privacy law, exposed keys or surprise bills. I wanted a tool that tells them in plain English.",
+      line: "Runs 292 compliance rules and 150 security checks on apps built with Lovable, Base44, Bolt and Cursor, and shows what could get them fined, hacked or hit with a surprise bill.",
       points: [
         "Made the free check one line in the founder's own AI tool (npx breachflag), with the full results on a private page and one prompt that gets their AI to fix everything",
         "No free scans or trials on the paid side: the free check shows the value, and paid monitoring is one GitHub sign-in away from checkout",
@@ -331,7 +320,8 @@
     },
     {
       name: "UserClimb", icon: "img/userclimb.png", shot: "img/userclimb-preview.jpg", status: "open source", live: true,
-      line: "AI writes marketing that sounds like AI. UserClimb is a free MCP connector and Claude Skill that gives it a marketing brain, so its hooks, scripts and captions sound human.",
+      why: "Everything AI wrote for my own marketing sounded like AI. I wanted it to sound like a person.",
+      line: "A free MCP connector and Claude Skill that gives AI a marketing brain, so its hooks, scripts and captions sound human.",
       points: [
         "Started life as a full SaaS: motion graphic videos rendered on a worker, Stripe billing and automated posting to TikTok and Instagram",
         "The use case kept shifting, so I pivoted: kept the engine and released it free and open source",
@@ -343,6 +333,7 @@
     },
     {
       name: "CodeWidget", icon: "img/codewidget.png", shot: "img/codewidget-preview.jpg", status: "free app", live: false,
+      why: "AI kept writing me handy little tools that disappeared into old chats. I wanted them on my desktop instead.",
       line: "Paste code from Claude, ChatGPT or any AI and pin it to your desktop as a live widget.",
       points: [
         "Free desktop app for Mac, Windows and Linux, with a sandboxed preview",
@@ -367,80 +358,58 @@
     "UK GDPR and the new subscription rules, by turning them into BreachFlag checks",
     "Short-form video: hooks and editing for longer breakdown videos",
   ];
+  const OFFLINE = [
+    "Marathon training and the gym",
+    "Cars and motorsport, ever since Podium",
+    "Aviation",
+    "Work trips to shipyards from Middlesbrough to Singapore",
+  ];
   const TIMELINE = [
     { when: "Feb 2025 to now", title: "Engineer, self-employed contractor", now: true, text: "Fitting navigation, safety and lighting equipment on vessels and redesigning mounts, on site at shipyards in the UK and overseas, for a UK marine engineering firm." },
     { when: "2025 to now", title: "Building in my own time", text: "Evenings and weekends designing, building and marketing BreachFlag, UserClimb and CodeWidget with AI." },
     { when: "Sep 2024 to Feb 2025", title: "Freelance web design and marketing", text: "Designed and built websites for small businesses and ran Meta ad campaigns for physical and digital products." },
     { when: "Feb 2024 to Sep 2024", title: "Customer Service Team Member, Ocado", text: "Delivered online grocery orders around Andover to tight schedules, sorting out customer queries on the doorstep." },
     { when: "Aug 2022 to Feb 2024", title: "Car Detailer, Podium Detailing", text: "High-end detailing on supercars and luxury vehicles. Supported the showroom office with paperwork, sales and finance, and trained new team members." },
-    { when: "Dec 2020 to Aug 2022", title: "Customer Service and Merchandising, Podium Place", text: "Joined during the start-up phase and helped across the café, showroom, sim racing and merchandise. My first look at how a young business really runs." },
+    { when: "Dec 2020 to Aug 2022", title: "Customer Service and Merchandising, Podium Place", text: "Joined during the start-up phase and helped across the café, showroom, sim racing and merchandise." },
   ];
   const SKILLS = [
     { h: "build", items: ["TypeScript", "React", "Next.js", "TanStack Start", "Node", "Supabase", "Postgres", "Stripe", "Vercel", "Railway", "Playwright", "Electron"] },
     { h: "ai", items: ["Claude Code", "MCP servers", "Claude Skills", "OpenAI API", "Gemini API", "fal.ai", "Lovable", "Base44", "Prompting"] },
     { h: "grow and operate", items: ["Landing pages", "Copywriting", "Short-form video", "SEO", "Meta ads", "Pricing", "Customer onboarding", "Policies and compliance"] },
   ];
-  const LINKS = [
-    { label: "download my CV", url: "cv/Thomas_Whitehead_CV.pdf" },
-    { label: "linkedin.com/in/thomas-whitehead", url: "https://www.linkedin.com/in/thomas-whitehead-79968a240/" },
-    { label: "github.com/thomaslrw", url: "https://github.com/thomaslrw" },
-  ];
-  const EMAIL = "thomaslrw2004@gmail.com";
-  const SOCIALS = [
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/thomas-whitehead-79968a240/", svg: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/>' },
-    { label: "TikTok", url: "https://www.tiktok.com/@thomas.lrw", svg: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>' },
-    { label: "GitHub", url: "https://github.com/thomaslrw", svg: '<path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>' },
-  ];
 
   const el = (html) => { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  for (const s of SOCIALS) document.getElementById("socials").append(el(`<a href="${s.url}" target="_blank" rel="noopener me" aria-label="${esc(s.label)}" title="${esc(s.label)}"><svg viewBox="0 0 24 24">${s.svg}</svg></a>`));
-  for (const b of BUILT) document.getElementById("built").append(el(`<a class="build" href="${b.url}" target="_blank" rel="noopener"><img src="${b.icon}" alt=""><div><b>${esc(b.name)}</b><span>${esc(b.line)}</span></div><code>${esc(b.tag)}</code></a>`));
-  document.getElementById("contact").innerHTML = `
-    <div class="row"><span class="k">const</span> <span class="v">contact</span> = {</div>
-    <div class="indent">
-      <div class="row">email: <a class="s" href="mailto:${EMAIL}">"${EMAIL}"</a>,<button class="copy" id="copyEmail" type="button">copy</button></div>
-      <div class="row dm">linkedin: <a class="s" href="https://www.linkedin.com/in/thomas-whitehead-79968a240/" target="_blank" rel="noopener">"thomas-whitehead"</a>,</div>
-      <div class="row">open_to: [<span class="s">"ops"</span>, <span class="s">"growth"</span>, <span class="s">"customer success"</span>],</div>
-    </div>
-    <div class="row">};</div>`;
-  document.getElementById("copyEmail").onclick = async (e) => {
-    try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "copied"; setTimeout(() => (e.target.textContent = "copy"), 1500); }
-    catch { location.href = `mailto:${EMAIL}`; }
-  };
-  for (const p of PROJECTS) document.getElementById("projects").append(el(`
+  const $ = (id) => document.getElementById(id);
+
+  for (const b of BUILT) $("built").append(el(`<a class="build" href="${b.url}" target="_blank" rel="noopener"><img src="${b.icon}" alt=""><div><b>${esc(b.name)}</b><span>${esc(b.line)}</span></div><code>${esc(b.tag)}</code></a>`));
+  for (const c of CHAPTERS) $("chapters").append(el(`<div class="chapter"><h3><span>${c.k}</span>${esc(c.h)}</h3><div>${c.p.map((x) => `<p>${x}</p>`).join("")}</div></div>`));
+  for (const p of PROJECTS) $("projects").append(el(`
     <article class="proj">
       <a class="shot" href="${p.links[0][1]}" target="_blank" rel="noopener"><img src="${p.shot}" alt="${esc(p.name)} screenshot" loading="lazy"></a>
       <div class="pbody">
         <div class="ptop"><img src="${p.icon}" alt=""><h3>${esc(p.name)}</h3><span class="chip${p.live ? " on" : ""}">${esc(p.status)}</span></div>
+        <p class="why"><span>why I built it</span>${esc(p.why)}</p>
         <p class="pline">${esc(p.line)}</p>
+        <span class="pts-h">what I decided</span>
         <ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-        ${p.stack.length ? `<div class="stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         <p class="learned"><span>what it taught me</span>${esc(p.learned)}</p>
+        ${p.stack.length ? `<div class="stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         <div class="plinks">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
       </div>
     </article>`));
-  for (const x of PLATE) document.getElementById("plate").append(el(`<div class="skill"><b>${esc(x.h)}</b><p>${esc(x.text)}</p></div>`));
-  document.getElementById("learnWhen").textContent = `Updated ${LEARNING_UPDATED}. I keep this list honest.`;
-  for (const x of LEARNING) document.getElementById("learn").append(el(`<li>${esc(x)}</li>`));
-  for (const t of TIMELINE) document.getElementById("timeline").append(el(`<li${t.now ? ' class="now"' : ""}><span class="when">${esc(t.when)}</span><b>${esc(t.title)}</b><p>${esc(t.text)}</p></li>`));
-  for (const k of SKILLS) document.getElementById("skills").append(el(`<div class="skill"><div class="sec-h"><b>//</b> ${esc(k.h)}</div><div class="stack">${k.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>`));
-  document.getElementById("ctaEmail").href = `mailto:${EMAIL}`;
-  for (const l of LINKS) document.getElementById("links").append(el(`<a class="link" href="${l.url}"${l.url.startsWith("mailto:") ? "" : ' target="_blank" rel="noopener"'}>${esc(l.label)}</a>`));
-
-  // The first screen never needs scrolling: if the window is taller than the screen (small phones, in-app browsers), shrink it to fit.
-  const fit = document.getElementById("fit");
-  function size() {
-    fit.style.transform = "none";
-    const pad = 64; // room for the scroll hint
-    const h = fit.offsetHeight;
-    const s = Math.min(1, (innerHeight - pad) / h);
-    fit.style.transform = s < 1 ? `scale(${s})` : "none";
-    fit.style.marginTop = `${Math.max(12, (innerHeight - h * s - 44) / 2)}px`;
-  }
-  addEventListener("resize", size);
-  document.fonts?.ready.then(size);
-  size();
+  for (const x of PLATE) $("plateCards").append(el(`<div class="card"><b>${esc(x.h)}</b><p>${esc(x.text)}</p></div>`));
+  $("learnWhen").textContent = `Updated ${LEARNING_UPDATED}. I keep this list honest.`;
+  for (const x of LEARNING) $("learn").append(el(`<li>${esc(x)}</li>`));
+  for (const x of OFFLINE) $("offline").append(el(`<li>${esc(x)}</li>`));
+  for (const t of TIMELINE) $("timeline").append(el(`<li${t.now ? ' class="now"' : ""}><span class="when">${esc(t.when)}</span><b>${esc(t.title)}</b><p>${esc(t.text)}</p></li>`));
+  for (const k of SKILLS) $("skills").append(el(`<div class="card"><div class="sec-h"><b>//</b> ${esc(k.h)}</div><div class="stack">${k.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>`));
+  for (const id of ["heroEmail", "ctaEmail"]) $(id).href = `mailto:${EMAIL}`;
+  $("emailLine").append(el(`<span>${esc(EMAIL)} <button class="copy" type="button">copy</button></span>`));
+  document.querySelector(".copy").onclick = async (e) => {
+    try { await navigator.clipboard.writeText(EMAIL); e.target.textContent = "copied"; setTimeout(() => (e.target.textContent = "copy"), 1500); }
+    catch { location.href = `mailto:${EMAIL}`; }
+  };
 </script>
 </body>
 </html>

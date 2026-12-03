@@ -1,3 +1,3 @@
 # thomaslrw.github.io
 
-My portfolio: the first screen is a one-screen intro (what I've shipped and how to reach me), and the projects, experience and toolkit scroll below it. One HTML file. To change anything, edit the `BUILT`, `PROJECTS`, `TIMELINE`, `SKILLS`, `LINKS` and `SOCIALS` lists at the bottom of `index.html`.
+My portfolio and the second step after my CV: one flowing page with a personal intro, my story, what I've built and why, and my experience. One HTML file. To change anything, edit the lists (`CHAPTERS`, `PROJECTS`, `PLATE`, `LEARNING`, `OFFLINE`, `TIMELINE`, `SKILLS`) at the bottom of `index.html`.
