@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thomas Whitehead: builder, AI and software</title>
-<meta name="description" content="Thomas Whitehead, a UK builder shipping software with AI: BreachFlag, UserClimb and CodeWidget. Open to roles at AI and tech startups in London.">
+<meta name="description" content="Thomas Whitehead, a UK builder shipping software with AI: BreachFlag, UserClimb and CodeWidget. Looking for an operations, growth or customer role at a startup.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thomaslrw.github.io/">
 <meta property="og:title" content="Thomas Whitehead: builder, AI and software">
-<meta property="og:description" content="Software I've designed, built and shipped with AI. Open to roles at AI and tech startups in London.">
+<meta property="og:description" content="Software I've designed, built and shipped with AI. Looking for an operations, growth or customer role at a startup.">
 <meta property="og:image" content="https://thomaslrw.github.io/img/thomas.jpg">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/thomas.jpg">
@@ -91,6 +91,19 @@
   .btn.ghost { background: none; color: #e6e6e6; border: 1px solid #333; }
   .btn.ghost:hover { border-color: #666; }
   .pagefoot { margin-top: 40px; font: 12px var(--mono); color: var(--dim); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .story { margin-top: 18px; max-width: 680px; display: grid; gap: 12px; }
+  .story p { color: #bdbdbd; font-size: 16px; line-height: 1.6; }
+  .story em { font-style: normal; color: #fff; }
+  .pq { font: 12px var(--mono); color: var(--dim); margin-top: 16px; }
+  .learned { margin-top: 14px; border-left: 2px solid var(--green); padding: 2px 0 2px 12px; color: #d9d9d9; font-size: 14px; }
+  .learned span { display: block; font: 11.5px var(--mono); color: var(--dim); margin-bottom: 2px; }
+  .plate { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .plate .skill b { display: block; font-size: 16px; }
+  .plate .skill p { color: #a8a8a8; font-size: 14px; margin-top: 6px; }
+  .learn { margin-top: 20px; list-style: none; padding: 0; display: grid; gap: 8px; max-width: 680px; }
+  .learn li { position: relative; padding-left: 18px; color: #bdbdbd; }
+  .learn li::before { content: ">"; position: absolute; left: 0; color: var(--green); font: 13px var(--mono); top: 2px; }
+  .cta .btns { display: flex; gap: 10px; flex-wrap: wrap; flex: 0 1 auto; }
   .fit { width: 100%; max-width: 980px; margin: 0 auto; transform-origin: top center; }
 
   /* The window */
@@ -180,6 +193,7 @@
     .links { gap: 6px; }
     .obj .row { white-space: normal; }
     .brace { display: none; }
+    .foot span:first-child { display: none; }
     .label.next { margin-top: 16px; }
     .build { padding: 9px 10px; }
     .build img { width: 36px; height: 36px; }
@@ -188,7 +202,7 @@
     .proj { grid-template-columns: 1fr; }
     .shot { border-right: 0; border-bottom: 1px solid var(--line); }
     .pbody { padding: 18px; }
-    .skills { grid-template-columns: 1fr; }
+    .skills, .plate { grid-template-columns: 1fr; }
     h2 { font-size: 25px; }
     .sec { margin-top: 56px; }
     .more { bottom: 10px; }
@@ -207,15 +221,15 @@
             <img src="img/thomas.jpg" alt="Thomas" width="76" height="76">
             <div>
               <h1>Thomas Whitehead</h1>
-              <div class="handle">@toms.gpt</div>
+              <div class="handle">Newbury, UK · can start now</div>
               <nav class="socials" id="socials" aria-label="Socials"></nav>
             </div>
           </div>
           <div class="term">
             <div class="p"><b>$</b> whoami</div>
-            <p class="out">A builder from the UK. I design, build and market software with <em>AI</em>, from the first idea to a live product people can pay for.</p>
+            <p class="out">A marine engineer by day who designs, builds and markets software with <em>AI</em> in his own time, from the first idea to a live product people can pay for.</p>
             <div class="p now"><b>$</b> cat now.txt</div>
-            <p class="out now">Shipping BreachFlag, a compliance and security scanner for AI-built apps. Looking to join a fast-moving <em>AI or tech startup in London</em>.</p>
+            <p class="out now">Shipping BreachFlag. Looking for an <em>operations, growth or customer role at a startup</em>, in London, Reading or anywhere I can reach from Newbury.</p>
             <div class="p"><b>$</b> cat contact.ts</div>
           </div>
           <div class="obj" id="contact"></div>
@@ -230,18 +244,41 @@
         </section>
       </div>
       <div class="brace l" aria-hidden="true">{</div><div class="brace r" aria-hidden="true">}</div>
-      <div class="foot"><span>thomaslrw.github.io</span><span>UK · open to London</span></div>
+      <div class="foot"><span>thomaslrw.github.io</span><span>UK · London, Reading or nearby</span></div>
     </div>
   </div>
-  <a class="more" href="#work">scroll for projects <i>↓</i></a>
+  <a class="more" href="#work">scroll for more <i>↓</i></a>
 </div>
 
 <main class="page" id="work">
   <section class="sec">
+    <div class="sec-h"><b>//</b> story</div>
+    <h2>From shipyards to shipping software</h2>
+    <div class="story">
+      <p>I've spent my working life in hands-on, customer-facing jobs: detailing supercars, delivering for Ocado and now fitting equipment to ships in the UK and overseas. About a year ago I started building software with AI in the evenings, and I haven't been able to stop.</p>
+      <p>I don't have a computer science degree. What I do have is <em>three products I designed, built, launched and marketed myself</em>, and a habit of learning whatever the next problem needs, whether that's Stripe billing, data protection law or how to make a short video people watch to the end.</p>
+      <p>Now I want to do it alongside people who know more than me. I'm looking for an <em>operations, growth or customer role at a startup</em>, where I can take work off the founders' plates and learn faster than I could on my own.</p>
+    </div>
+  </section>
+
+  <section class="sec">
     <div class="sec-h"><b>//</b> projects</div>
     <h2>Things I've shipped</h2>
-    <p class="lead">Each one designed, built, deployed and marketed by me, using AI to move fast.</p>
+    <p class="lead">Each one designed, built, deployed and marketed by me in my own time. Here's what I decided along the way, and what it taught me.</p>
     <div id="projects"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><b>//</b> for founders</div>
+    <h2>What I can take off your plate</h2>
+    <div class="plate" id="plate"></div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-h"><b>//</b> learning</div>
+    <h2>What I'm learning right now</h2>
+    <p class="lead" id="learnWhen"></p>
+    <ul class="learn" id="learn"></ul>
   </section>
 
   <section class="sec">
@@ -258,11 +295,14 @@
 
   <section class="cta">
     <div>
-      <h2>Building something with AI?</h2>
-      <p>I'm looking for a role at a fast-paced AI or tech startup in London. I'd love to hear what you're working on.</p>
+      <h2>Hiring for ops, growth or customer success?</h2>
+      <p>I'm looking for a role at a fast-moving startup, in London, Reading or anywhere I can reach from Newbury. I can start now.</p>
     </div>
-    <a class="btn" id="ctaEmail" href="#">Email me</a>
-    <a class="btn ghost" href="https://github.com/thomaslrw" target="_blank" rel="noopener">GitHub</a>
+    <div class="btns">
+      <a class="btn" id="ctaEmail" href="#">Email me</a>
+      <a class="btn ghost" href="cv/Thomas_Whitehead_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/thomas-whitehead-79968a240/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
   </section>
 
   <div class="pagefoot"><span>Thomas Whitehead</span><span>thomaslrw.github.io</span></div>
@@ -278,56 +318,76 @@
   const PROJECTS = [
     {
       name: "BreachFlag", icon: "img/breachflag.png", shot: "img/breachflag-preview.jpg", status: "beta", live: true,
-      line: "Scans apps built with Lovable, Base44, Bolt and Cursor for what could get them fined, hacked or hit with a surprise bill.",
+      line: "People building apps with Lovable, Base44, Bolt and Cursor ship fast, but can't see what could get them fined, hacked or hit with a surprise bill. BreachFlag runs 292 compliance rules and 150 security checks to show them.",
       points: [
-        "Connect GitHub (read-only) and every scan runs 292 compliance rules and 150 security checks",
-        "Reads the code and its Git history, visits the live site like a normal visitor and checks public records",
-        "Live scan progress, plain-English issues, and one prompt that gets your own AI to fix them",
-        "MCP server so coding agents like Claude and Cursor can read the results, plus push, Slack and Discord alerts",
+        "Made the free check one line in the founder's own AI tool (npx breachflag), with the full results on a private page and one prompt that gets their AI to fix everything",
+        "No free scans or trials on the paid side: the free check shows the value, and paid monitoring is one GitHub sign-in away from checkout",
+        "Had AI agents debate the results page for conversions, checked against published studies, then shipped the changes",
+        "Did the business side myself: privacy policy, terms, a data processing agreement, ICO registration and a security review of my own site",
       ],
+      learned: "Building the scanner was the easy part. Getting someone from a free check to paying took as much thought as the product.",
       stack: ["Next.js", "TypeScript", "Supabase", "Stripe", "Playwright", "OpenAI", "MCP", "Vercel"],
       links: [["breachflag.com", "https://breachflag.com"]],
     },
     {
       name: "UserClimb", icon: "img/userclimb.png", shot: "img/userclimb-preview.jpg", status: "open source", live: true,
-      line: "A free MCP connector and Claude Skill that gives AI a marketing brain, so its hooks, scripts and captions sound human.",
+      line: "AI writes marketing that sounds like AI. UserClimb is a free MCP connector and Claude Skill that gives it a marketing brain, so its hooks, scripts and captions sound human.",
       points: [
-        "Playbooks for 12 kinds of app, hook patterns, 12 video structures and 53 growth moves",
-        "A draft checker that scores how human a post reads and says what to fix",
         "Started life as a full SaaS: motion graphic videos rendered on a worker, Stripe billing and automated posting to TikTok and Instagram",
+        "The use case kept shifting, so I pivoted: kept the engine and released it free and open source",
+        "Playbooks for 12 kinds of app, 12 video structures and 53 growth moves, plus a checker that scores how human a post reads",
       ],
+      learned: "Knowing when to change direction, and keeping the part that works instead of starting again from zero.",
       stack: ["TypeScript", "MCP", "Claude Skills", "TanStack Start", "Supabase", "FFmpeg", "Railway"],
       links: [["userclimb.com", "https://userclimb.com"], ["GitHub", "https://github.com/thomaslrw/userclimb"]],
     },
     {
       name: "CodeWidget", icon: "img/codewidget.png", shot: "img/codewidget-preview.jpg", status: "free app", live: false,
-      line: "Paste code from any AI and pin it to your desktop as a live widget.",
+      line: "Paste code from Claude, ChatGPT or any AI and pin it to your desktop as a live widget.",
       points: [
-        "Turns code from Claude, ChatGPT or any AI into widgets that sit on your desktop",
-        "Free and open source",
+        "Free desktop app for Mac, Windows and Linux, with a sandboxed preview",
+        "Automated testing, builds and releases on GitHub Actions, and a landing site with an in-browser editor",
       ],
-      stack: [],
+      learned: "Shipping something people install is a different job to shipping a website: releases, updates and every platform behaving.",
+      stack: ["Electron", "TypeScript", "GitHub Actions"],
       links: [["Try it", "https://thomaslrw.github.io/CodeWidget/"], ["GitHub", "https://github.com/thomaslrw/CodeWidget"]],
     },
   ];
+  const PLATE = [
+    { h: "Operations", text: "Setting up the things a young company needs but nobody wants to do: billing, policies, compliance paperwork, tools and processes. I did all of it for BreachFlag." },
+    { h: "Customers", text: "Four years face to face with customers, from a supercar showroom to Ocado doorsteps. I stay calm, sort the problem out and train new starters." },
+    { h: "Growth", text: "Landing pages, copy, short-form video, SEO and Meta ads, for my own products and for clients." },
+    { h: "Automation", text: "If a task is repetitive, I'll build something with AI to do it. Claude Code is open on my screen most days." },
+  ];
+  // Update this list and the date every month or so.
+  const LEARNING_UPDATED = "December 2026";
+  const LEARNING = [
+    "Conversion: what actually turns a free user into a paying one",
+    "Positioning and pricing (currently listening: April Dunford on Lenny's Podcast)",
+    "UK GDPR and the new subscription rules, by turning them into BreachFlag checks",
+    "Short-form video: hooks and editing for longer breakdown videos",
+  ];
   const TIMELINE = [
-    { when: "2025 to now", title: "Founder, self-employed", now: true, text: "Building and launching my own software: BreachFlag, UserClimb, CodeWidget and ARLO, a morning coaching app. Product, code, design, copy and short-form video marketing, all with AI." },
-    { when: "2025 to now", title: "Contractor, marine engineering", text: "Hands-on work on naval ship projects for a UK marine engineering firm, in a small team." },
-    { when: "Late 2024", title: "Freelance web designer", text: "Designed and built websites for clients." },
-    { when: "Before", title: "Ocado", text: "Worked at Ocado before going freelance." },
+    { when: "Feb 2025 to now", title: "Engineer, self-employed contractor", now: true, text: "Fitting navigation, safety and lighting equipment on vessels and redesigning mounts, on site at shipyards in the UK and overseas, for a UK marine engineering firm." },
+    { when: "2025 to now", title: "Building in my own time", text: "Evenings and weekends designing, building and marketing BreachFlag, UserClimb and CodeWidget with AI." },
+    { when: "Sep 2024 to Feb 2025", title: "Freelance web design and marketing", text: "Designed and built websites for small businesses and ran Meta ad campaigns for physical and digital products." },
+    { when: "Feb 2024 to Sep 2024", title: "Customer Service Team Member, Ocado", text: "Delivered online grocery orders around Andover to tight schedules, sorting out customer queries on the doorstep." },
+    { when: "Aug 2022 to Feb 2024", title: "Car Detailer, Podium Detailing", text: "High-end detailing on supercars and luxury vehicles. Supported the showroom office with paperwork, sales and finance, and trained new team members." },
+    { when: "Dec 2020 to Aug 2022", title: "Customer Service and Merchandising, Podium Place", text: "Joined during the start-up phase and helped across the café, showroom, sim racing and merchandise. My first look at how a young business really runs." },
   ];
   const SKILLS = [
-    { h: "build", items: ["TypeScript", "React", "Next.js", "TanStack Start", "Node", "Supabase", "Postgres", "Stripe", "Vercel", "Railway", "Playwright", "FFmpeg"] },
+    { h: "build", items: ["TypeScript", "React", "Next.js", "TanStack Start", "Node", "Supabase", "Postgres", "Stripe", "Vercel", "Railway", "Playwright", "Electron"] },
     { h: "ai", items: ["Claude Code", "MCP servers", "Claude Skills", "OpenAI API", "Gemini API", "fal.ai", "Lovable", "Base44", "Prompting"] },
-    { h: "grow", items: ["Landing pages", "Copywriting", "Short-form video", "Content strategy", "Positioning", "Pricing"] },
+    { h: "grow and operate", items: ["Landing pages", "Copywriting", "Short-form video", "SEO", "Meta ads", "Pricing", "Customer onboarding", "Policies and compliance"] },
   ];
   const LINKS = [
-    { label: "email me: thomaslrw2004@gmail.com", url: "mailto:thomaslrw2004@gmail.com" },
+    { label: "download my CV", url: "cv/Thomas_Whitehead_CV.pdf" },
+    { label: "linkedin.com/in/thomas-whitehead", url: "https://www.linkedin.com/in/thomas-whitehead-79968a240/" },
     { label: "github.com/thomaslrw", url: "https://github.com/thomaslrw" },
   ];
   const EMAIL = "thomaslrw2004@gmail.com";
   const SOCIALS = [
-    { label: "Instagram", url: "https://www.instagram.com/toms.gpt/", svg: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/>' },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/thomas-whitehead-79968a240/", svg: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13v3"/>' },
     { label: "TikTok", url: "https://www.tiktok.com/@thomas.lrw", svg: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>' },
     { label: "GitHub", url: "https://github.com/thomaslrw", svg: '<path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>' },
   ];
@@ -340,8 +400,8 @@
     <div class="row"><span class="k">const</span> <span class="v">contact</span> = {</div>
     <div class="indent">
       <div class="row">email: <a class="s" href="mailto:${EMAIL}">"${EMAIL}"</a>,<button class="copy" id="copyEmail" type="button">copy</button></div>
-      <div class="row dm">dm: <a class="s" href="https://www.instagram.com/toms.gpt/" target="_blank" rel="noopener">"@toms.gpt"</a>,</div>
-      <div class="row">open_to: [<span class="s">"roles"</span>, <span class="s">"collabs"</span>, <span class="s">"feedback"</span>],</div>
+      <div class="row dm">linkedin: <a class="s" href="https://www.linkedin.com/in/thomas-whitehead-79968a240/" target="_blank" rel="noopener">"thomas-whitehead"</a>,</div>
+      <div class="row">open_to: [<span class="s">"ops"</span>, <span class="s">"growth"</span>, <span class="s">"customer success"</span>],</div>
     </div>
     <div class="row">};</div>`;
   document.getElementById("copyEmail").onclick = async (e) => {
@@ -356,9 +416,13 @@
         <p class="pline">${esc(p.line)}</p>
         <ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         ${p.stack.length ? `<div class="stack">${p.stack.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+        <p class="learned"><span>what it taught me</span>${esc(p.learned)}</p>
         <div class="plinks">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
       </div>
     </article>`));
+  for (const x of PLATE) document.getElementById("plate").append(el(`<div class="skill"><b>${esc(x.h)}</b><p>${esc(x.text)}</p></div>`));
+  document.getElementById("learnWhen").textContent = `Updated ${LEARNING_UPDATED}. I keep this list honest.`;
+  for (const x of LEARNING) document.getElementById("learn").append(el(`<li>${esc(x)}</li>`));
   for (const t of TIMELINE) document.getElementById("timeline").append(el(`<li${t.now ? ' class="now"' : ""}><span class="when">${esc(t.when)}</span><b>${esc(t.title)}</b><p>${esc(t.text)}</p></li>`));
   for (const k of SKILLS) document.getElementById("skills").append(el(`<div class="skill"><div class="sec-h"><b>//</b> ${esc(k.h)}</div><div class="stack">${k.items.map((x) => `<span>${esc(x)}</span>`).join("")}</div></div>`));
   document.getElementById("ctaEmail").href = `mailto:${EMAIL}`;
