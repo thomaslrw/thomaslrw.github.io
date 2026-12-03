@@ -182,7 +182,7 @@
   <div class="wrap">
     <a class="me" href="#top"><img src="img/thomas.jpg" alt="">Thomas Whitehead</a>
     <nav class="links" aria-label="Sections">
-      <a href="#story">story</a><a href="#work">built</a><a href="#plate">for founders</a><a href="#experience">experience</a><a href="#contact">contact</a>
+      <a href="#story">story</a><a href="#how">how I work</a><a href="#work">built</a><a href="#plate">for founders</a><a href="#experience">experience</a><a href="#contact">contact</a>
     </nav>
     <a class="btn sm" href="cv/Thomas_Whitehead_CV.pdf" target="_blank" rel="noopener">Download CV</a>
   </div>
@@ -193,7 +193,7 @@
     <div>
       <div class="hello"><img src="img/thomas.jpg" alt="Thomas" width="64" height="64"><span><b>$</b> whoami<br>Thomas Whitehead, 22, Newbury UK</span></div>
       <h1>I fit equipment to ships by day. <em>The rest of the time, I build software with AI.</em></h1>
-      <p class="intro">I've designed, built, launched and marketed three products on my own. Now I want to do it properly, alongside people further ahead than me. I'm looking for my first role at a startup, in <b>operations, growth or customer success</b>, and I'm happy to start at the bottom and earn my way up.</p>
+      <p class="intro">I've designed, built, launched and marketed three products on my own. Now I want to get stuck in somewhere <b>fast-paced</b>, alongside people further ahead than me. I'm looking for my first startup role, in <b>operations, growth or customer success</b>, and I'm ready to start at the bottom and put in the work to earn my way up.</p>
       <div class="chips"><span class="on">● can start now</span><span>Newbury, UK</span><span>London, Reading or nearby</span><span>full UK driving licence</span></div>
       <div class="actions">
         <a class="btn" href="cv/Thomas_Whitehead_CV.pdf" target="_blank" rel="noopener">Download my CV</a>
@@ -217,6 +217,13 @@
     <div class="sec-h"><b>//</b> story</div>
     <h2>Why I'm doing this</h2>
     <div class="chapters" id="chapters"></div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="sec-h"><b>//</b> how I work</div>
+    <h2>What you'd get from me</h2>
+    <p class="lead">Not a list of adjectives. Each one comes with what I've actually done.</p>
+    <div class="cards three" id="howCards"></div>
   </section>
 
   <section class="sec" id="work">
@@ -297,7 +304,7 @@
     ] },
     { k: "03", h: "Why a startup, why now", p: [
       "I've hit the limit of what I can learn on my own. I want to be somewhere that moves fast, around people who've done it before, where I can <em>take real work off the founders</em> and learn how a company actually grows.",
-      "I'm 22 and I don't have a degree. I'm fine starting at the bottom. I'd rather earn my way up somewhere exciting than coast somewhere safe.",
+      "I'm 22 and I don't have a degree. I'm fine starting at the bottom and putting in the work over the first year or two to really learn the product and the business. I'd rather earn my way up somewhere exciting than coast somewhere safe.",
     ] },
     { k: "04", h: "What I'm like to work with", p: [
       "Years of shipyards, showrooms and doorstep deliveries mean I turn up, stay calm when things go sideways and get on with people. I'll pick up the jobs nobody else wants, and I'll usually build something to make them quicker next time.",
@@ -343,6 +350,14 @@
       stack: ["Electron", "TypeScript", "GitHub Actions"],
       links: [["Try it", "https://thomaslrw.github.io/CodeWidget/"], ["GitHub", "https://github.com/thomaslrw/CodeWidget"]],
     },
+  ];
+  const HOW = [
+    { h: "I work hard and I care", text: "Three products built in evenings and weekends alongside full-time work on ships. This is the career I want, and I'm happy to put the hours in." },
+    { h: "I pick up new tech fast", text: "From simple websites to full-stack products with Next.js, Supabase and Stripe in about a year. I learn each new tool by using it on something real." },
+    { h: "I'm organised and I sweat the detail", text: "I juggle shipyard projects, three products and content at once. BreachFlag checks apps against 292 compliance rules, so detail is the whole product." },
+    { h: "I'm eager to learn", text: "I'm early in my career and I want to soak up as much as I can. I keep a public list of what I'm learning, further down this page." },
+    { h: "I communicate clearly", text: "Four years face to face with customers, plus landing pages and short videos that explain things simply. How I come across matters to me." },
+    { h: "I'm entrepreneurial", text: "I ran the whole business side of BreachFlag myself. I want to be part of building something and making an impact, and maybe one day found my own." },
   ];
   const PLATE = [
     { h: "Operations", text: "Setting up the things a young company needs but nobody wants to do: billing, policies, compliance paperwork, tools and processes. I did all of it for BreachFlag." },
@@ -398,6 +413,7 @@
         <div class="plinks">${p.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
       </div>
     </article>`));
+  for (const x of HOW) $("howCards").append(el(`<div class="card"><b>${esc(x.h)}</b><p>${esc(x.text)}</p></div>`));
   for (const x of PLATE) $("plateCards").append(el(`<div class="card"><b>${esc(x.h)}</b><p>${esc(x.text)}</p></div>`));
   $("learnWhen").textContent = `Updated ${LEARNING_UPDATED}. I keep this list honest.`;
   for (const x of LEARNING) $("learn").append(el(`<li>${esc(x)}</li>`));
